@@ -23,11 +23,39 @@
 
 ##### Responses
 
-> | http code     | content-type                      | response                                                            |description                                                           |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|----------------------------|
-> | `200`         | `application/json`        | `{ isSuccess: true, token: string }`                                | 로그인 성공 |
-> | `401`         | `application/json`        | `{ isSuccess: false, err: string }`                            | 틀린 비밀번호|
-> | `500`         | `application/json`         | `{ isSuccess: false, err: string }`                                                                | 서버 오류|
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "token": "string" 
+}
+```
+description
+> 로그인 성공
+
+###### `401`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 틀린 비밀번호
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
 #### Etc
 
 > 이미 있는 ID => 로그인 
@@ -56,10 +84,27 @@
 
 ##### Responses
 
-> | http code     | content-type                      | response                                                            |description                                                           |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|----------------------------|
-> | `200`         | `application/json`        | `{ isSuccess: true }`                                | 로그아웃 성공 |
-> | `500`         | `application/json`         | `{ isSuccess: false, err: string }`                                                                | 서버 오류|
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+}
+```
+description
+> 로그인 성공
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
 #### Etc
 
 </details>
@@ -87,10 +132,28 @@
 
 ##### Responses
 
-> | http code     | content-type                      | response                                                            |description                                                           |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|----------------------------|
-> | `200`         | `application/json`        | `{ isSuccess: true, token: string }`                                | ~ 성공 |
-> | `500`         | `application/json`         | `{ isSuccess: false, err: string }`                                                                | 서버 오류|
+###### `200`
+response
+```json
+{ 
+   "parameter1": "string", 
+   "parameter2": "string"
+}
+```
+description
+> ~ 성공
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
 #### Etc
 
 > Template 출처
