@@ -3,65 +3,97 @@
 ## Auth
 
 ### 1.1 login
-> `POST` + `/auth/login`
 
-#### Body
-header
-```
-```
+<details>
+ <summary><code>POST</code> <code><b>/auth/login</b></code> <code>Login</code></summary>
 
-object
-```
-{
-    email: string, 
-    password: string
-}
-```
+#### Request
+##### Header
 
-#### 성공
-> 로그인 성공 
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
 
-- code: 200
-- Content: 
-```
-{ 
-    isSuccess: true, 
-    token: string 
-}
-```
+##### Body
 
-- 틀린 비밀번호
-code: 401
-Content: 
-```
-{
-    isSuccess: false, 
-    err: string
-}
-```
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | email      |  required | string   | 이메일  |
+> | password      |  required | string   | 비밀번호  |
 
-- 서버오류 <br>code: 500<br>Content: <br>`{ isSuccess: false, err: string }`
-- email로 로그인 또는 회원가입 구분 <br><br>* 이미 있는 회원 => 로그인 <br><br>* 신규회원 => 회원가입|
+
+##### Responses
+
+> | http code     | content-type                      | response                                                            |description                                                           |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|----------------------------|
+> | `200`         | `application/json`        | `{ isSuccess: true, token: string }`                                | 로그인 성공 |
+> | `401`         | `application/json`        | `{ isSuccess: false, err: string }`                            | 틀린 비밀번호|
+> | `500`         | `application/json`         | `{ isSuccess: false, err: string }`                                                                | 서버 오류|
+#### Etc
+
+> 이미 있는 ID => 로그인 
+
+> 없는 ID => 회원가입
+
+</details>
 
 ### 1.2 logout
 
-|logout|/auth/logout|POST| |header: <br>`{ Authorization: string(token) }` <br><br>object: ` `|- 로그아웃 성공 <br>code: 200<br>Content: <br>`{ isSuccess: true }`|- 서버오류 <br>code: 500<br>Content: <br>`{ isSuccess: false, err: string }`| |
+<details>
+ <summary><code>POST</code> <code><b>/auth/logout</b></code> <code>Logout</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | 토큰  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+
+##### Responses
+
+> | http code     | content-type                      | response                                                            |description                                                           |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|----------------------------|
+> | `200`         | `application/json`        | `{ isSuccess: true }`                                | 로그아웃 성공 |
+> | `500`         | `application/json`         | `{ isSuccess: false, err: string }`                                                                | 서버 오류|
+#### Etc
+
+</details>
 
 ---
+### Template
 
-|Name|URL|Method|URL Params|Data Params|Success Response|Error Response|etc|
-|------|---|---|---|---|---|---|---|
-|login|/auth/login|POST| |header: ` ` <br><br>object: <br>`{ email: string, password: string }`|- 로그인 성공 <br>code: 200<br>Content: <br>`{ isSuccess: true, token: string }`|-틀린 비밀번호 <br>code: 401<br>Content: <br>`{ isSuccess: false, err: string }`<br><br>- 서버오류 <br>code: 500<br>Content: <br>`{ isSuccess: false, err: string }`|- email로 로그인 또는 회원가입 구분 <br><br>* 이미 있는 회원 => 로그인 <br><br>* 신규회원 => 회원가입|
-|logout|/auth/logout|POST| |header: <br>`{ Authorization: string(token) }` <br><br>object: ` `|- 로그아웃 성공 <br>code: 200<br>Content: <br>`{ isSuccess: true }`|- 서버오류 <br>code: 500<br>Content: <br>`{ isSuccess: false, err: string }`| |
+<details>
+ <summary><code>(POST, GET, PUT, DELECT)</code> <code><b>/URL</b></code> <code>기능명</code></summary>
 
-### Users
+#### Request
+##### Header
 
-...
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | headername1      |  required | string   | 설명  |
 
-### Chat
+##### Body
 
-...
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | parameter1      |  required | string   | 설명  |
+> | parameter2      |  required | string   | 설명  |
 
 
-### Template 출처
-- https://gist.github.com/azagniotov/a4b16faf0febd12efbc6c3d7370383a6#file-beautiful-rest-api-docs-in-markdown-md
+##### Responses
+
+> | http code     | content-type                      | response                                                            |description                                                           |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|----------------------------|
+> | `200`         | `application/json`        | `{ isSuccess: true, token: string }`                                | ~ 성공 |
+> | `500`         | `application/json`         | `{ isSuccess: false, err: string }`                                                                | 서버 오류|
+#### Etc
+
+> Template 출처
+> - https://gist.github.com/azagniotov/a4b16faf0febd12efbc6c3d7370383a6#file-beautiful-rest-api-docs-in-markdown-md
+
+</details>
