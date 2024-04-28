@@ -133,7 +133,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -151,7 +151,7 @@ response
 }
 ```
 description
-> 로그인 성공
+> 로그아웃 성공
 
 ###### `500`
 response
@@ -179,7 +179,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -250,7 +250,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -314,7 +314,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -373,7 +373,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -458,7 +458,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 > | chat-data      |  optional | string   | 사용자 발화  |
 
 
