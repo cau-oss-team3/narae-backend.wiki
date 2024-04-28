@@ -3,6 +3,7 @@
 ## Common Objects
 
 <details>
+   <summary>공통 정보 모음</summary>
 
 ### Mentor Detail
 
