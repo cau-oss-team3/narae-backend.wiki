@@ -1,8 +1,67 @@
 # Back-End API Design
 
+## Common Objects
+
+<details>
+
+### Mentor Detail
+
+```json
+{ 
+   "mentor-name": "string",
+   "mentor-field": 
+      [
+         "Field Code <int>"
+      ]
+   ,
+   "mentor-sticc": "Mentor STICC <object>"
+}
+```
+
+#### Field Code
+> |code|description|
+> |-----------|-----------|
+> |0|백엔드|
+> |1|프론트|
+
+
+#### Mentor STICC
+
+```json
+{ 
+   "situation": "string",
+   "task": "string",
+   "intent": "string",
+   "concern": "string",
+   "calibrate": "string"
+}
+```
+
+
+### Chat Data
+```json
+[
+   { 
+      "seq": "int", 
+      "type": "Chat Type Code <int>", 
+      "chat-data": "string"
+   }
+]
+```
+
+#### Chat Type Code
+> |code|description|
+> |-----------|-----------|
+> |0|멘토정보|
+> |1|이전대화 요약|
+> |2|멘토 발화|
+> |3|사용자 발화|
+
+</details>
+
 ## Auth
 
-### 1.1 login
+### 1.1 Login
 
 <details>
  <summary><code>POST</code> <code><b>/auth/login</b></code> <code>Login</code></summary>
@@ -21,7 +80,7 @@
 > | password      |  required | string   | 비밀번호  |
 
 
-##### Responses
+#### Responses
 
 ###### `200`
 response
@@ -64,7 +123,7 @@ description
 
 </details>
 
-### 1.2 logout
+### 1.2 Logout
 
 <details>
  <summary><code>POST</code> <code><b>/auth/logout</b></code> <code>Logout</code></summary>
@@ -82,7 +141,7 @@ description
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
 
 
-##### Responses
+#### Responses
 
 ###### `200`
 response
@@ -109,6 +168,521 @@ description
 
 </details>
 
+## Mentors
+
+### 2.1 Mentors
+<details>
+ <summary><code>POST</code> <code><b>/mentors</b></code> <code>createMentor</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | 토큰  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | mentor-detail      |  required | Mentor Detail (object)   | 멘토 정보  |
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "id": "string" 
+}
+```
+description
+> 멘토 생성 성공
+
+###### `413`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 토큰 `Length`가 너무 큼
+
+###### `423`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 멘토 최대 생성 제한 도달
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 멘토 최대 3명 생성 제한
+> 백엔드 단에서 `Length` 제한하기
+
+</details>
+
+
+<details>
+ <summary><code>GET</code> <code><b>/mentors</b></code> <code>getMentorList</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | 토큰  |
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "mentors": 
+      [ 
+         {
+            "id": "string",
+            "name": "string",
+            "daily-action": "string"
+         }
+      ]
+}
+```
+description
+> 멘토 목록 가져오기 성공
+
+> 멘토 목록이 없는 경우 빈 배열 리턴
+
+> 예) 
+```json
+{ 
+   "isSuccess": true, 
+   "mentors": []
+}
+```
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 
+
+</details>
+
+### 2.2 Mentor
+<details>
+ <summary><code>GET</code> <code><b>/mentors/{id}</b></code> <code>getMentor</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | 토큰  |
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "id": "string", 
+   "mentor-detail": "Mentor Detail <object>",
+   "chat-history": "Chat Data <array>"
+}
+```
+description
+> 기존 멘토 정보 불러오기 성공
+
+###### `404`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 해당 멘토 `id`가 없거나, 찾을 수 없음.
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+> 
+
+</details>
+
+
+<details>
+ <summary><code>PUT</code> <code><b>/mentors/{id}</b></code> <code>updateMentor</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | 토큰  |
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | mentor-detail      |  required | Mentor Detail (object)   | 멘토 정보  |
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "id": "string" 
+}
+```
+description
+> 멘토 수정 성공
+
+###### `404`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 해당 멘토 `id`가 없거나, 찾을 수 없음.
+
+###### `413`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 토큰 `Length`가 너무 큼
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 백엔드 단에서 `Length` 제한하기
+
+</details>
+
+
+# Chat(WebSocket)
+### 3.1 Chat(WebSocket)
+
+<details>
+ <summary><code>WS</code> <code><b>/chat/{id}</b></code> <code>endpointChat</code></summary>
+
+#### Request
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | token      |  required | string   | 토큰  |
+> | chat-data      |  optional | string   | 사용자 발화  |
+
+
+#### Responses
+
+###### `Success`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "chat-data": "Chat Data <object>"
+}
+```
+description
+> 서버 발화 수신
+
+###### `Error`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 백엔드 단에서 `Length` 제한하기
+
+> 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `2`(멘토발화)로 경고 문구 발송
+
+</details>
+
+
+
+
+
+
+
+
+
+
+## Debug
+
+### 9.1 Daliy Action List(Debug)
+
+<details>
+ <summary><code>GET</code> <code><b>/daily-actions</b></code> <code>getDalilyActionList</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "daily-actions": 
+      [
+         "id": "string",
+         "daily-action": "string"
+      ]
+}
+```
+description
+> 오늘의 Action List 가져오기 성공
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 
+
+</details>
+
+### 9.2 DaliyAction(Debug)
+
+<details>
+ <summary><code>GET</code> <code><b>/daily-actions/{id}</b></code> <code>getDalilyAction</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "daily-action": "string"
+}
+```
+description
+> 해당 `id`의 오늘의 Action가져오기 성공
+
+###### `404`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 해당 멘토 `id`가 없거나, 찾을 수 없음.
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 
+
+</details>
+
+
+### 9.3 Chat history Summary(Debug)
+
+<details>
+ <summary><code>GET</code> <code><b>/chat-history/{id}</b></code> <code>getChatHistory</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "id": "string",
+   "summary": "string"
+}
+```
+description
+> 해당 `id`의 기존 대화 요약 가져오기 성공
+
+###### `404`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 해당 멘토 `id`가 없거나, 찾을 수 없음.
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 
+
+</details>
+
+
+
+
+
+
+
+
+
 ---
 ### Template
 
@@ -130,7 +704,7 @@ description
 > | parameter2      |  required | string   | 설명  |
 
 
-##### Responses
+#### Responses
 
 ###### `200`
 response
