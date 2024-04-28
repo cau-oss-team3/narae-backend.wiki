@@ -441,7 +441,7 @@ description
 </details>
 
 
-## Chat(WebSocket)
+## Chat
 ### 3.1 Chat(WebSocket)
 
 <details>
