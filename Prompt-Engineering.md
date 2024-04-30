@@ -1,5 +1,7 @@
 ## Prompts Engineering
 
+Test using: https://platform.openai.com/playground/
+
 ### Terminology
 - Action: 오늘 당장 실행할 수 있는 Task
 - 커리큘럼: 사용자의 장기적인 학습 행동 방침 - 장기간의 거대한 목표, 체계적인 지식 습득 위함, 향후 참조할 대량의 자료, 마일스톤
