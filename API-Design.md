@@ -507,10 +507,10 @@ description
 
 ## Debug
 
-### 9.1 Daliy Action List(Debug)
+### 9.1 Daily Action List(Debug)
 
 <details>
- <summary><code>GET</code> <code><b>/daily-actions</b></code> <code>getDalilyActionList</code></summary>
+ <summary><code>GET</code> <code><b>/daily-actions</b></code> <code>getDailyActionList</code></summary>
 
 #### Request
 ##### Header
@@ -558,10 +558,10 @@ description
 
 </details>
 
-### 9.2 DaliyAction(Debug)
+### 9.2 DailyAction(Debug)
 
 <details>
- <summary><code>GET</code> <code><b>/daily-actions/{id}</b></code> <code>getDalilyAction</code></summary>
+ <summary><code>GET</code> <code><b>/daily-actions/{id}</b></code> <code>getDailyAction</code></summary>
 
 #### Request
 ##### Header
