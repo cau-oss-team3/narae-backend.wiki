@@ -99,10 +99,8 @@ description
 response
 ```json
 { 
-#raise HTTPException 할 때 isSuccess 존재 x
-   ~~"isSuccess": false,~~
-   "detail" : False,     #return
-   "err": "string"     #header
+   "isSuccess": false, 
+   "err": "string" 
 }
 ```
 description
@@ -112,9 +110,8 @@ description
 response
 ```json
 { 
-   ~~"isSuccess": false,~~
-   "detail" : False,     #return
-   "err": "string"     #header
+   "isSuccess": false, 
+   "err": "string" 
 }
 ```
 description
