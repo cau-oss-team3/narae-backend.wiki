@@ -10,9 +10,7 @@
 
 ```json
 {
-   "seq": "int",
    "type": "Chat Type Code <int>",
-   "mentor": "mentor id",
    "chat-data": "string",
 }
 ```
@@ -77,7 +75,7 @@ Response
 ```json
 {
    "seq": 1,
-   "type": 0,
+   "type": 1,
    "chat-data": "흠.. 그건 웹소켓의 약자란다. 계속 tcp connection을 유지하지.",
    "action-list": [ "Websocket 공부하고 글쓰기" ],
 }
