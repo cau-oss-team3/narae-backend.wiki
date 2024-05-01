@@ -22,7 +22,8 @@
    "seq": "int",
    "type": "Chat Type Code <int>",
    "chat-data": "string",
-   "action-list": [ "string" ],
+   "candidates": [ "string" ],
+   "timestamp": "UnixTime Milliseconds <int>"
 }
 ```
 
@@ -63,7 +64,6 @@ Request
 
 ```json
 {
-   "seq": 0,
    "type": 0,
    "mentor": "백엔드 초고수 남 선생",
    "chat-data": "사용자 질문: WS이 뭐야",
@@ -77,7 +77,8 @@ Response
    "seq": 1,
    "type": 1,
    "chat-data": "흠.. 그건 웹소켓의 약자란다. 계속 tcp connection을 유지하지.",
-   "action-list": [ "Websocket 공부하고 글쓰기" ],
+   "candidates": [ "Websocket 공부하고 글쓰기" ],
+   "timestamp": "1714552630038"
 }
 ```
 
