@@ -65,7 +65,7 @@
 > |1|QnA    - 멘토 발화|
 > |2|QnA    - 멘토 정보 출력|
 > |3|QnA    - 이전 대화 요약|
-> |3|Acion 수락요청|
+> |4|Acion 수락요청|
 
 Chat Type별 세부 Spec은 다음 페이지 참조
  - [Chat Type별 Spec](https://github.com/cau-oss-team3/narae/wiki/Chat-Design)
