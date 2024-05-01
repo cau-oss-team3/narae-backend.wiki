@@ -2,7 +2,7 @@
 
 ## 공용
 
-### QnA Chat
+### Chat
 
 #### Request
 
