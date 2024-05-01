@@ -116,7 +116,7 @@ ex) Action 완수
 ```json
 { 
    "type": 8, 
-   "chat-data": "대충 사용자가 입력 완수 내용"
+   "chat-data": "대충 사용자가 입력한 완수 내용"
 }
 ```
 
