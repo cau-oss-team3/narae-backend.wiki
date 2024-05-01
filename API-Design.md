@@ -12,7 +12,7 @@
    "mentor-name": "string",
    "mentor-field": 
       [
-         "Field Code <int>"
+         "Field Code <int>" #그냥 int 하나로 하기로 함
       ]
    ,
    "mentor-sticc": "Mentor STICC <object>"
