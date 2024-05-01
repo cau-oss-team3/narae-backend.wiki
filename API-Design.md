@@ -461,20 +461,20 @@ description
 ### 3.1 QnA Chat(WebSocket)
 
 <details>
- <summary><code>WS</code> <code><b>/chat/qna/{id}</b></code> <code>endpointQnAChat</code></summary>
+ <summary><code>WS</code> <code><b>/chat/qna/{token}/{id}</b></code> <code>endpointQnAChat</code></summary>
 
 #### Request
 ##### Parameter
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | token      |  required | string   | Auth 토큰  |
 > | id      |  required | string   | 멘토 id  |
 
 ##### Body
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
 > | chat-data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
 
 
@@ -506,27 +506,27 @@ description
 
 > 백엔드 단에서 `Length` 제한하기
 
-> 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `3`(멘토발화)로 경고 문구 발송
+> 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `1`(멘토발화)로 경고 문구 발송
 
 </details>
 
 ### 3.2 Action Chat(WebSocket)
 
 <details>
- <summary><code>WS</code> <code><b>/chat/action/{id}</b></code> <code>endpointActionChat</code></summary>
+ <summary><code>WS</code> <code><b>/chat/action/{token}/{id}</b></code> <code>endpointActionChat</code></summary>
 
 #### Request
 ##### Parameter
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | token      |  required | string   | Auth 토큰  |
 > | id      |  required | string   | 멘토 id  |
 
 ##### Body
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
 > | chat-data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
 
 
@@ -558,7 +558,7 @@ description
 
 > 백엔드 단에서 `Length` 제한하기
 
-> 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `3`(멘토발화)로 경고 문구 발송
+> 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `1`(멘토발화)로 경고 문구 발송
 
 </details>
 
