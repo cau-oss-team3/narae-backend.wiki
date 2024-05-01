@@ -461,7 +461,7 @@ description
 ### 3.1 Chat(WebSocket)
 
 <details>
- <summary><code>WS</code> <code><b>/chat/{token}/{id}</b></code> <code>endpointQnAChat</code></summary>
+ <summary><code>WS</code> <code><b>/chat/{token}/{id}</b></code> <code>endpointChat</code></summary>
 
 #### Request
 ##### Parameter
