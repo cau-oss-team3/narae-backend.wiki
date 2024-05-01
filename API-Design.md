@@ -115,7 +115,7 @@ response
 ```
 
 description
-> 틀린 비밀번호
+> 틀린 비밀번호, 입력 양식 안맞을 때
 
 ###### `500`
 response
