@@ -53,7 +53,6 @@
 ```json
 {
    "type": "Chat Type Code <int>",
-   "subtype": "string", // accept/reject, complete/fail/reset
    "chat-data": "string" // optional
 }
 ```
