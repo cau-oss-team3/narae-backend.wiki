@@ -95,19 +95,43 @@ Request
 
 Response
 
-#### 3. Action - 새로운 Action 요청
 
 
-#### 4. Action - 설정(수락/거부)
+#### 3. Action - Action 수락 요청
+
+Server
+
+```json
+{
+   "seq": 123,
+   "type": 4,
+   "chat-data": "당신을 위해 오늘 할 일을 준비했어요!",
+   "candidates": [ "Action 1", "Action 2", "Action 3" ],
+   "timestamp": "1714552630038"
+}
+```
+
+Client
+
+- HTTP Action 설정 API 호출
+> 수락
+
+
+
+
+// 이하 HTTP API로 
+
+#### 4. Action - 새로운 Action 요청
+
+#### 5. Action - 설정(수락/거부)
 
 Request
 0(reject), 1(accept)
 
-#### 5. 현재 Action 출력
+#### 6. 현재 Action 출력
 
 
-
-#### 6. Action - 결과(완수/실패/재설정)
+#### 7. Action - 결과(완수/실패/재설정)
 
 Request
 0(fail), 1(complete), 2(reset)
