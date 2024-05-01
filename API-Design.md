@@ -459,10 +459,10 @@ description
 
 
 ## Chat
-### 3.1 QnA Chat(WebSocket)
+### 3.1 Chat(WebSocket)
 
 <details>
- <summary><code>WS</code> <code><b>/chat/qna/{token}/{id}</b></code> <code>endpointQnAChat</code></summary>
+ <summary><code>WS</code> <code><b>/chat/{token}/{id}</b></code> <code>endpointQnAChat</code></summary>
 
 #### Request
 ##### Parameter
@@ -510,59 +510,6 @@ description
 > 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `1`(멘토발화)로 경고 문구 발송
 
 </details>
-
-### 3.2 Action Chat(WebSocket)
-
-<details>
- <summary><code>WS</code> <code><b>/chat/action/{token}/{id}</b></code> <code>endpointActionChat</code></summary>
-
-#### Request
-##### Parameter
-
-> | name      |  type     | data type               | description                                                           |
-> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
-> | id      |  required | string   | 멘토 id  |
-
-##### Body
-
-> | name      |  type     | data type               | description                                                           |
-> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | chat-data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
-
-
-#### Responses
-
-###### `Success`
-response
-```json
-{ 
-   "isSuccess": true, 
-   "chat-data": "Chat Data <object>"
-}
-```
-description
-> 서버 발화 수신
-
-###### `Error`
-response
-```json
-{ 
-   "isSuccess": false, 
-   "err": "string" 
-}
-```
-description
-> 서버 오류
-
-#### Etc
-
-> 백엔드 단에서 `Length` 제한하기
-
-> 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `1`(멘토발화)로 경고 문구 발송
-
-</details>
-
 
 
 
