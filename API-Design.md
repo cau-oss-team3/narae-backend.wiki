@@ -44,7 +44,7 @@
    "seq": "int", 
    "type": "Chat Type Code <int>", 
    "chat-data": "string",
-   "action-list": [ "string" ],
+   "candidates": [ "string" ],
    "timestamp": "UnixTime Milliseconds <int>"
 }
 ```
