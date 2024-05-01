@@ -51,13 +51,14 @@
 ### Chat Type Code
 > |code|subtype|description|
 > |----|-------------------------|-------------------------------|
-> |0|x|QnA    - 멘토/사용자 발화|
-> |1|x|QnA    - 멘토 정보 출력|
-> |2|x|QnA    - 이전 대화 요약|
-> |3|x|Action - 새로운 Action 요청|
-> |4|0(reject), 1(accept)|Action - 설정(수락/거부)|
-> |5|x|Action - 현재 Action 출력|
-> |6|0(fail), 1(complete), 2(reset)|Action - 결과(완수/실패/재설정)|
+> |0|x|QnA    - 멘토 발화|
+> |1|x|QnA    - 사용자 발화|
+> |2|x|QnA    - 멘토 정보 출력|
+> |3|x|QnA    - 이전 대화 요약|
+> |4|x|Action - 새로운 Action 요청|
+> |5|0(reject), 1(accept)|Action - 설정(수락/거부)|
+> |6|x|Action - 현재 Action 출력|
+> |7|0(fail), 1(complete), 2(reset)|Action - 결과(완수/실패/재설정)|
 
 ## Chat Type
 
