@@ -58,13 +58,14 @@
 }
 ```
 
-#### Chat Type Code
+### Chat Type Code
 > |code|description|
 > |----|-------------------------------|
 > |0|QnA    - 사용자 발화|
-> |1|QnA    - 멘토정보|
-> |2|QnA    - 이전대화 요약|
-> |3|QnA    - 멘토 발화|
+> |1|QnA    - 멘토 발화|
+> |2|QnA    - 멘토 정보 출력|
+> |3|QnA    - 이전 대화 요약|
+> |3|Acion 수락요청|
 
 Chat Type별 세부 Spec은 다음 페이지 참조
  - [Chat Type별 Spec](https://github.com/cau-oss-team3/narae/wiki/Chat-Design)
