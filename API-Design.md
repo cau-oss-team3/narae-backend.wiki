@@ -67,8 +67,9 @@
 > |4|Action 수락 요청|
 > |5|Action 받기|
 > |6|Action 거부|
-> |7|Action 완수|
-> |8|Action 실패|
+> |7|Action 완수 여부 질문|
+> |8|Action 완수|
+> |9|Action 실패|
 
 ex) Action 수락 요청
 
@@ -99,12 +100,23 @@ ex) Action 거부
 }
 ```
 
+ex) Action 완수 여부 질문
+
+```json
+{ 
+   "seq": 123, 
+   "type": 7, 
+   "chat-data": "대충 Action 1 완수했냐는 내용",
+   "timestamp": "1714524205000"
+}
+```
+
 ex) Action 완수
 
 ```json
 { 
-   "type": 7, 
-   "chat-data": "대충 완수 내용"
+   "type": 8, 
+   "chat-data": "대충 사용자가 입력 완수 내용"
 }
 ```
 
@@ -112,7 +124,7 @@ ex) Action 실패
 
 ```json
 { 
-   "type": 8, 
+   "type": 9, 
    "chat-data": "대충 사용자가 입력한 실패 이유"
 }
 ```
@@ -502,10 +514,10 @@ description
 
 
 ## Chat
-### 3.1 Chat(WebSocket)
+### 3.1 General Chat(WebSocket)
 
 <details>
- <summary><code>WS</code> <code><b>/chat/{id}</b></code> <code>endpointChat</code></summary>
+ <summary><code>WS</code> <code><b>/chat/general/{id}</b></code> <code>endpointGeneralChat</code></summary>
 
 #### Request
 ##### Parameter
@@ -554,7 +566,57 @@ description
 
 </details>
 
+### 3.2 Action Chat(WebSocket)
 
+<details>
+ <summary><code>WS</code> <code><b>/chat/action/{id}</b></code> <code>endpointActionChat</code></summary>
+
+#### Request
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | token      |  required | string   | Auth 토큰  |
+> | chat-data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
+
+
+#### Responses
+
+###### `Success`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "chat-data": "Chat Data <object>"
+}
+```
+description
+> 서버 발화 수신
+
+###### `Error`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 백엔드 단에서 `Length` 제한하기
+
+> 제한 토큰 `Length` 초과 시 서버에서 Chat Type Code : `3`(멘토발화)로 경고 문구 발송
+
+</details>
 
 
 
