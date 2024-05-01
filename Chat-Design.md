@@ -77,7 +77,7 @@ Request
 
 Response
 
-```
+```json
 {
    "seq": 1,
    "type": 0,
