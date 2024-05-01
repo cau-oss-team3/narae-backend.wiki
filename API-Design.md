@@ -38,7 +38,6 @@
 }
 ```
 
-
 ### Chat Data
 ```json
 { 
@@ -118,14 +117,15 @@ response
    "err": "string" 
 }
 ```
+
 description
 > 틀린 비밀번호
 
 ###### `500`
 response
 ```json
-{ 
-   "isSuccess": false, 
+{
+   "isSuccess": false,
    "err": "string" 
 }
 ```
@@ -208,6 +208,7 @@ description
 #### Responses
 
 ###### `200`
+
 response
 ```json
 { 
@@ -215,7 +216,9 @@ response
    "id": "string" 
 }
 ```
+
 description
+
 > 멘토 생성 성공
 
 ###### `413`
