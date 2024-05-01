@@ -114,7 +114,7 @@ Server
 Client
 
 - HTTP Action 설정 API 호출
-> 수락
+> 수락/거부
 
 
 
