@@ -51,30 +51,29 @@
 ```
 ### Chat Data(Request Only)
 ```json
-{ 
-   "type": "Chat Type Code <int>", 
-   "chat-data": "string"
+{
+   "type": "Chat Type Code <int>",
+   "subtype": "string", // accept/reject, complete/fail/reset
+   "chat-data": "string" // optional
 }
 ```
 
 #### Chat Type Code
-> |code|description|
-> |-----------|-----------|
-> |0|사용자 발화|
-> |1|멘토정보|
-> |2|이전대화 요약|
-> |3|멘토 발화|
-> |4|Action 수락 요청|
-> |5|Action 받기|
-> |6|Action 거부|
-> |7|Action 완수 여부 질문|
-> |8|Action 완수|
-> |9|Action 실패|
+> |code|subtype|description|
+> |----|-------------------------|-------------------------------|
+> |0|x|QnA    - 사용자 발화|
+> |1|x|QnA    - 멘토정보|
+> |2|x|QnA    - 이전대화 요약|
+> |3|x|QnA    - 멘토 발화|
+> |4|x|Action - 새로운 Action 요청|
+> |5|0(reject), 1(accept)|Action - 설정(수락/거부)|
+> |6|x|Action - 가져오기|
+> |7|0(fail), 1(complete), 2(reset)|Action - 결과(완수/실패/재설정)|
 
 ex) Action 수락 요청
 
 ```json
-{ 
+{
    "seq": 123, 
    "type": 4, 
    "chat-data": "대충 수락 해달라는 내용",
