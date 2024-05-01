@@ -49,16 +49,12 @@
 ```
 
 ### Chat Type Code
-> |code|subtype|description|
+> |code|description|
 > |----|-------------------------|-------------------------------|
-> |0|x|QnA    - 멘토 발화|
-> |1|x|QnA    - 사용자 발화|
-> |2|x|QnA    - 멘토 정보 출력|
-> |3|x|QnA    - 이전 대화 요약|
-> |4|x|Action - 새로운 Action 요청|
-> |5|0(reject), 1(accept)|Action - 설정(수락/거부)|
-> |6|x|Action - 현재 Action 출력|
-> |7|0(fail), 1(complete), 2(reset)|Action - 결과(완수/실패/재설정)|
+> |0|QnA    - 사용자 발화|
+> |1|QnA    - 멘토 발화|
+> |2|QnA    - 멘토 정보 출력|
+> |3|QnA    - 이전 대화 요약|
 
 ## Chat Type
 
