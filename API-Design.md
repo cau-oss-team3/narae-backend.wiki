@@ -49,6 +49,7 @@
    "timestamp": "UnixTime Milliseconds <int>"
 }
 ```
+
 ### Chat Data(Request Only)
 ```json
 {
@@ -70,7 +71,7 @@
 > |6|x|Action - 가져오기|
 > |7|0(fail), 1(complete), 2(reset)|Action - 결과(완수/실패/재설정)|
 
-이벤트별 세부 Spec은 다음 페이지 참조
+Chat Type별 세부 Spec은 다음 페이지 참조
  - [Chat Type별 Spec](https://github.com/cau-oss-team3/narae/wiki/Chat-Design)
 
 </details>
