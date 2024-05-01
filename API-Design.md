@@ -514,10 +514,10 @@ description
 
 
 ## Chat
-### 3.1 General Chat(WebSocket)
+### 3.1 QnA Chat(WebSocket)
 
 <details>
- <summary><code>WS</code> <code><b>/chat/general/{id}</b></code> <code>endpointGeneralChat</code></summary>
+ <summary><code>WS</code> <code><b>/chat/qna/{id}</b></code> <code>endpointQnAChat</code></summary>
 
 #### Request
 ##### Parameter
