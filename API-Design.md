@@ -41,13 +41,20 @@
 
 ### Chat Data
 ```json
-[
-   { 
-      "seq": "int", 
-      "type": "Chat Type Code <int>", 
-      "chat-data": "string"
-   }
-]
+{ 
+   "seq": "int", 
+   "type": "Chat Type Code <int>", 
+   "chat-data": "string",
+   "action-list": [ "string" ],
+   "timestamp": "UnixTime Milliseconds <int>"
+}
+```
+### Chat Data(Request Only)
+```json
+{ 
+   "type": "Chat Type Code <int>", 
+   "chat-data": "string"
+}
 ```
 
 #### Chat Type Code
@@ -57,7 +64,58 @@
 > |1|멘토정보|
 > |2|이전대화 요약|
 > |3|멘토 발화|
+> |4|Action 수락 요청|
+> |5|Action 받기|
+> |6|Action 거부|
+> |7|Action 완수|
+> |8|Action 실패|
 
+ex) Action 수락 요청
+
+```json
+{ 
+   "seq": 123, 
+   "type": 4, 
+   "chat-data": "대충 수락 해달라는 내용",
+   "action-list": [ "액션 1", "액션 2", "액션 3" ],
+   "timestamp": "1714524205000"
+}
+```
+
+ex) Action 받기
+
+```json
+{ 
+   "type": 5,
+   "chat-data": "액션 1"
+}
+```
+
+ex) Action 거부
+
+```json
+{ 
+   "type": 6
+}
+```
+
+ex) Action 완수
+
+```json
+{ 
+   "type": 7, 
+   "chat-data": "대충 완수 내용"
+}
+```
+
+ex) Action 실패
+
+```json
+{ 
+   "type": 8, 
+   "chat-data": "대충 사용자가 입력한 실패 이유"
+}
+```
 
 </details>
 
@@ -461,7 +519,7 @@ description
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
 > | token      |  required | string   | Auth 토큰  |
-> | chat-data      |  optional | string   | 사용자 발화  |
+> | chat-data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
 
 
 #### Responses
