@@ -458,6 +458,59 @@ description
 </details>
 
 
+<details>
+ <summary><code>DELETE</code> <code><b>/mentors/{id}</b></code> <code>deleteMentor</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true 
+}
+```
+description
+> 멘토 삭제 성공
+
+###### `404`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 해당 멘토 `id`가 없거나, 찾을 수 없음.
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+</details>
+
 ## Chat
 ### 3.1 Chat(WebSocket)
 
