@@ -167,6 +167,17 @@ response
 description
 > 로그아웃 성공
 
+###### `412`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 존재하지 않는 Auth 토큰인 경우
+
 ###### `500`
 response
 ```json
