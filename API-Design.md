@@ -611,7 +611,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "action-list": [ "string" ]
+   "chat-data": "Chat Data <object>"
 }
 ```
 description
@@ -630,7 +630,7 @@ description
 
 #### Etc
 
-> 
+> Response의 `chat-data`는 [Action 수락 요청](https://github.com/cau-oss-team3/narae/wiki/Chat-Design#3-action---action-%EC%88%98%EB%9D%BD-%EC%9A%94%EC%B2%AD) 참고
 
 </details>
 
