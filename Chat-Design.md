@@ -55,6 +55,15 @@
 > |2|QnA    - 멘토 정보 출력|
 > |3|QnA    - 이전 대화 요약|
 > |4|Acion 수락요청|
+> |5|Acion 결과 제출 요청|
+
+
+### Action Result Code
+> |code|description|
+> |----|-------------------------------|
+> |0|Actio 실패|
+> |1|Actio 완수|
+> |2|Action 재설정|
 
 ## Chat Type
 
@@ -113,7 +122,7 @@ Server
 
 Client
 
-- HTTP Action 설정 API 호출
+- HTTP [Action 수락 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#43-action-accept) 호출
 > 수락/거부
 
 
@@ -123,15 +132,13 @@ Client
 
 #### 4. Action - 새로운 Action 요청
 
-#### 5. Action - 설정(수락/거부)
-
-Request
-0(reject), 1(accept)
-
-#### 6. 현재 Action 출력
+- HTTP [Action 추천 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#41-action-recommend)
 
 
-#### 7. Action - 결과(완수/실패/재설정)
+#### 5. 현재 Action 조회
 
-Request
-0(fail), 1(complete), 2(reset)
+- HTTP [현재 Action 조회 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#42-action-current)
+
+#### 6. Action - 결과(완수/실패/재설정)
+
+- HTTP [Action 결과 제출 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#44-action-result)
