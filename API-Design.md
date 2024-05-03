@@ -585,7 +585,58 @@ description
 
 
 ## Action
-### 4.1 Action Current
+### 4.1 Action Recommend
+
+<details>
+ <summary><code>GET</code> <code><b>/action/recommend/{id}</b></code> <code>recommendAction</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "action-list": [ "string" ]
+}
+```
+description
+> 추천 Action 조회 성공
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 
+
+</details>
+
+
+
+### 4.2 Action Current
 
 <details>
  <summary><code>GET</code> <code><b>/action/current/{id}</b></code> <code>currentAction</code></summary>
@@ -636,7 +687,7 @@ description
 
 
 
-### 4.2 Action Accept
+### 4.3 Action Accept
 
 <details>
  <summary><code>POST</code> <code><b>/action/accept</b></code> <code>acceptAction</code></summary>
@@ -701,7 +752,7 @@ description
 
 
 
-### 4.3 Action Result
+### 4.4 Action Result
 
 <details>
  <summary><code>POST</code> <code><b>/action/result</b></code> <code>postActionResult</code></summary>
