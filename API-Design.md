@@ -66,9 +66,17 @@
 > |2|QnA    - 멘토 정보 출력|
 > |3|QnA    - 이전 대화 요약|
 > |4|Acion 수락요청|
+> |5|Acion 결과 제출 요청|
 
 Chat Type별 세부 Spec은 다음 페이지 참조
  - [Chat Type별 Spec](https://github.com/cau-oss-team3/narae/wiki/Chat-Design)
+
+### Action Result Code
+> |code|description|
+> |----|-------------------------------|
+> |0|Actio 실패|
+> |1|Actio 완수|
+> |2|Action 재설정|
 
 </details>
 
@@ -577,10 +585,189 @@ description
 
 
 ## Action
-### 4.1 Action
+### 4.1 Action Current
+
+<details>
+ <summary><code>GET</code> <code><b>/action/current/{id}</b></code> <code>currentAction</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
 
 
-//TODO
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "action-list": [ "string" ]
+}
+```
+description
+> 현재 Action list 조회 성공
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> 
+
+</details>
+
+
+
+### 4.2 Action Accept
+
+<details>
+ <summary><code>POST</code> <code><b>/action/accept</b></code> <code>acceptAction</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+> | is-accept      |  required | boolean   | 수락 여부  |
+> | action      |  optional | string   | 수락한 Action Candidate String  |
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "chat-data": "Chat Data <object>"
+}
+```
+description
+> 해당 `action` 수락 또는 거절 성공
+> `action` 수락 또는 거절에 성공했다는 안내를 Chat Data 형태로 반환
+
+###### `404`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 해당 `action` Candidate가 없거나, 찾을 수 없음.
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> `is-accept`가 `false`인 경우 `action`값은 Request에 포함되지않거나, `null`임.
+
+</details>
+
+
+
+### 4.3 Action Result
+
+<details>
+ <summary><code>POST</code> <code><b>/action/result</b></code> <code>postActionResult</code></summary>
+
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | id      |  required | string   | 멘토 id  |
+> | result-code      |  required | Action Result Code(int)   | 수락 여부  |
+> | action      |  required | string   | 결과를 제출할 Action Candidate String  |
+> | chat-data      |  optional | string   | 유저가 입력한 결과 내용  |
+
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "chat-data": "Chat Data <object>"
+}
+```
+description
+> 해당 `action` 결과 제출 성공
+> `action` 결과 제출에 성공했다는 안내 또는 기타 필요한 내용을 Chat Data 형태로 반환
+
+###### `404`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 해당 `action`이 없거나, 찾을 수 없음.
+
+###### `500`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 서버 오류
+
+#### Etc
+
+> //TODO @IamGroooooot 결과 코드 2 로 지정되어있는 결과 재설정(reset)은 어떤 기능임? 
+
+</details>
+
+
+
+//TODO 추가로 필요한 부분이 있으면 각자 추가바람
 
 
 
