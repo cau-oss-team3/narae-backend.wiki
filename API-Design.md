@@ -718,7 +718,7 @@ description
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
 > | id      |  required | string   | 멘토 id  |
-> | result-code      |  required | Action Result Code(int)   | 수락 여부  |
+> | result-code      |  required | Action Result Code(int)   | 결과코드  |
 > | action      |  required | string   | 결과를 제출할 Action Candidate String  |
 > | chat-data      |  optional | string   | 유저가 입력한 결과 내용  |
 
