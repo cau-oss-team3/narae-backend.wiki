@@ -615,7 +615,7 @@ response
 }
 ```
 description
-> 현재 Action list 조회 성공
+> 현재 수락(진행중)한 Action list 조회 성공
 
 ###### `500`
 response
