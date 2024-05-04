@@ -9,13 +9,13 @@
 
 ```json
 { 
-   "mentor-name": "string",
-   "mentor-field": 
+   "mentor_name": "string",
+   "mentor_field": 
       [
          "Field Code <int>" #그냥 int 하나로 하기로 함
       ]
    ,
-   "mentor-sticc": "Mentor STICC <object>"
+   "mentor_sticc": "Mentor STICC <object>"
 }
 ```
 
@@ -44,7 +44,7 @@
 { 
    "seq": "int", 
    "type": "Chat Type Code <int>", 
-   "chat-data": "string",
+   "chat_data": "string",
    "candidates": [ "string" ],
    "timestamp": "UnixTime Milliseconds <int>"
 }
@@ -54,7 +54,7 @@
 ```json
 {
    "type": "Chat Type Code <int>",
-   "chat-data": "string" // optional
+   "chat_data": "string" // optional
 }
 ```
 
@@ -218,7 +218,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | mentor-detail      |  required | Mentor Detail (object)   | 멘토 정보  |
+> | mentor_detail      |  required | Mentor Detail (object)   | 멘토 정보  |
 
 
 #### Responses
@@ -306,7 +306,7 @@ response
          {
             "id": "string",
             "name": "string",
-            "daily-action": "string"
+            "daily_action": "string"
          }
       ]
 }
@@ -366,8 +366,8 @@ response
 { 
    "isSuccess": true, 
    "id": "string", 
-   "mentor-detail": "Mentor Detail <object>",
-   "chat-history": "Chat Data <array>"
+   "mentor_detail": "Mentor Detail <object>",
+   "chat_history": "Chat Data <array>"
 }
 ```
 description
@@ -421,7 +421,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | mentor-detail      |  required | Mentor Detail (object)   | 멘토 정보  |
+> | mentor_detail      |  required | Mentor Detail (object)   | 멘토 정보  |
 
 
 #### Responses
@@ -548,7 +548,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | chat-data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
+> | chat_data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
 
 
 #### Responses
@@ -558,7 +558,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "chat-data": "Chat Data <object>"
+   "chat_data": "Chat Data <object>"
 }
 ```
 description
@@ -611,7 +611,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "chat-data": "Chat Data <object>"
+   "chat_data": "Chat Data <object>"
 }
 ```
 description
@@ -630,7 +630,7 @@ description
 
 #### Etc
 
-> Response의 `chat-data`는 [Action 수락 요청](https://github.com/cau-oss-team3/narae/wiki/Chat-Design#3-action---action-%EC%88%98%EB%9D%BD-%EC%9A%94%EC%B2%AD) 참고
+> Response의 `chat_data`는 [Action 수락 요청](https://github.com/cau-oss-team3/narae/wiki/Chat-Design#3-action---action-%EC%88%98%EB%9D%BD-%EC%9A%94%EC%B2%AD) 참고
 
 </details>
 
@@ -662,7 +662,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "action-list": [ "string" ]
+   "action_list": [ "string" ]
 }
 ```
 description
@@ -704,7 +704,7 @@ description
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
 > | id      |  required | string   | 멘토 id  |
-> | is-accept      |  required | boolean   | 수락 여부  |
+> | is_accept      |  required | boolean   | 수락 여부  |
 > | action      |  optional | string   | 수락한 Action Candidate String  |
 
 
@@ -715,7 +715,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "chat-data": "Chat Data <object>"
+   "chat_data": "Chat Data <object>"
 }
 ```
 description
@@ -746,7 +746,7 @@ description
 
 #### Etc
 
-> `is-accept`가 `false`인 경우 `action`값은 Request에 포함되지않거나, `null`임.
+> `is_accept`가 `false`인 경우 `action`값은 Request에 포함되지않거나, `null`임.
 
 </details>
 
@@ -769,9 +769,9 @@ description
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
 > | id      |  required | string   | 멘토 id  |
-> | result-code      |  required | Action Result Code(int)   | 결과코드  |
+> | result_code      |  required | Action Result Code(int)   | 결과코드  |
 > | action      |  required | string   | 결과를 제출할 Action Candidate String  |
-> | chat-data      |  optional | string   | 유저가 입력한 결과 내용  |
+> | chat_data      |  optional | string   | 유저가 입력한 결과 내용  |
 
 
 #### Responses
@@ -781,7 +781,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "chat-data": "Chat Data <object>"
+   "chat_data": "Chat Data <object>"
 }
 ```
 description
@@ -829,7 +829,7 @@ description
 ### 9.1 Daily Action List(Debug)
 
 <details>
- <summary><code>GET</code> <code><b>/daily-actions</b></code> <code>getDailyActionList</code></summary>
+ <summary><code>GET</code> <code><b>/daily_actions</b></code> <code>getDailyActionList</code></summary>
 
 #### Request
 ##### Header
@@ -850,10 +850,10 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "daily-actions": 
+   "daily_actions": 
       [
          "id": "string",
-         "daily-action": "string"
+         "daily_action": "string"
       ]
 }
 ```
@@ -880,7 +880,7 @@ description
 ### 9.2 DailyAction(Debug)
 
 <details>
- <summary><code>GET</code> <code><b>/daily-actions/{id}</b></code> <code>getDailyAction</code></summary>
+ <summary><code>GET</code> <code><b>/daily_actions/{id}</b></code> <code>getDailyAction</code></summary>
 
 #### Request
 ##### Header
@@ -902,7 +902,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "daily-action": "string"
+   "daily_action": "string"
 }
 ```
 description
