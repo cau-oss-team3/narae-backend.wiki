@@ -61,8 +61,8 @@
 ### Action Result Code
 > |code|description|
 > |----|-------------------------------|
-> |0|Actio 실패|
-> |1|Actio 완수|
+> |0|Action 실패|
+> |1|Action 완수|
 > |2|Action 재설정|
 
 ## Chat Type
