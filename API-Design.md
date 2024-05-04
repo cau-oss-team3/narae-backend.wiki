@@ -214,7 +214,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | mentor_detail      |  required | Mentor Detail (object)   | 멘토 정보  |
+> |       |  required | Mentor Detail (object)   | 멘토 정보  |
 
 
 #### Responses
@@ -417,7 +417,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | mentor_detail      |  required | Mentor Detail (object)   | 멘토 정보  |
+> |       |  required | Mentor Detail (object)   | 멘토 정보  |
 
 
 #### Responses
