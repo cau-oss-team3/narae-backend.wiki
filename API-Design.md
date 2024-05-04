@@ -10,7 +10,11 @@
 ```json
 { 
    "mentor_name": "string",
-   "mentor_field": "Field Code <int>", #그냥 int 하나로 하기로 함
+   "mentor_field": 
+      [
+         "Field Code <int>" #그냥 int 하나로 하기로 함
+      ]
+   ,
    "mentor_sticc": "Mentor STICC <object>"
 }
 ```
