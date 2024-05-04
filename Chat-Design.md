@@ -11,7 +11,7 @@
 ```json
 {
    "type": "Chat Type Code <int>",
-   "chat-data": "string",
+   "chat_data": "string",
 }
 ```
 
@@ -21,7 +21,7 @@
 {
    "seq": "int",
    "type": "Chat Type Code <int>",
-   "chat-data": "string",
+   "chat_data": "string",
    "candidates": [ "string" ],
    "timestamp": "UnixTime Milliseconds <int>"
 }
@@ -34,7 +34,7 @@
 {
    "type": "Chat Type Code <int>",
    "subtype": "Chat SubType Code <int>", // accept/reject, complete/fail/reset
-   "chat-data": "string" // optional
+   "chat_data": "string" // optional
 }
 ```
 
@@ -43,7 +43,7 @@
 {
    "type": "Chat Type Code <int>",
    "subtype": "Chat SubType Code <int>", // accept/reject, complete/fail/reset
-   "chat-data": "string" // optional
+   "chat_data": "string" // optional
 }
 ```
 
@@ -76,7 +76,7 @@ Request
 {
    "type": 0,
    "mentor": "백엔드 초고수 남 선생",
-   "chat-data": "사용자 질문: WS이 뭐야",
+   "chat_data": "사용자 질문: WS이 뭐야",
 }
 ```
 
@@ -86,7 +86,7 @@ Response
 {
    "seq": 1,
    "type": 1,
-   "chat-data": "흠.. 그건 웹소켓의 약자란다. 계속 tcp connection을 유지하지.",
+   "chat_data": "흠.. 그건 웹소켓의 약자란다. 계속 tcp connection을 유지하지.",
    "candidates": [ "Websocket 공부하고 글쓰기" ],
    "timestamp": "1714552630038"
 }
@@ -114,7 +114,7 @@ Server
 {
    "seq": 123,
    "type": 4,
-   "chat-data": "당신을 위해 오늘 할 일을 준비했어요!",
+   "chat_data": "당신을 위해 오늘 할 일을 준비했어요!",
    "candidates": [ "Action 1", "Action 2", "Action 3" ],
    "timestamp": "1714552630038"
 }
