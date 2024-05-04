@@ -23,7 +23,8 @@
    "type": "Chat Type Code <int>",
    "chat_data": "string",
    "candidates": [ "string" ],
-   "timestamp": "UnixTime Milliseconds <int>"
+   "timestamp": "UnixTime Milliseconds <int>",
+   "visibility": "Boolean"
 }
 ```
 
