@@ -152,7 +152,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -209,7 +209,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -283,7 +283,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -347,7 +347,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -406,7 +406,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -482,7 +482,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -592,7 +592,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -643,7 +643,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -694,7 +694,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -759,7 +759,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | Authorization      |  required | string   | Auth 토큰  |
+> | token      |  required | string   | Auth 토큰  |
 
 ##### Body
 
