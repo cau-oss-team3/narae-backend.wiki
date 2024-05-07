@@ -41,7 +41,7 @@
    "seq": "int", 
    "type": "Chat Type Code <int>", 
    "chat_data": "string",
-   "candidates": [ "string" ],
+   "mentor": "int",
    "timestamp": "UnixTime Milliseconds <int>",
    "visibility": "Boolean"
 }
