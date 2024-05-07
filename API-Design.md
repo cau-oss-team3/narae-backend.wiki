@@ -39,7 +39,7 @@
 ```json
 { 
    "seq": "int", 
-   "type": "Chat Type Code <int>", 
+   "chat_type": "Chat Type Code <int>", 
    "chat_data": "string",
    "mentor": "int",
    "timestamp": "UnixTime Milliseconds <int>",
@@ -50,7 +50,7 @@
 ### Chat Data(Request Only)
 ```json
 {
-   "type": "Chat Type Code <int>",
+   "chat_type": "Chat Type Code <int>",
    "chat_data": "string" // optional
 }
 ```
@@ -545,8 +545,9 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | chat_type      |  optional | Chat Type - int | 채팅 종류  |
 > | chat_data      |  optional | Chat Data(Request Only) | 사용자 발화 및 명령  |
-
+ 
 
 #### Responses
 
