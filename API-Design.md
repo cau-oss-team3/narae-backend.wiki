@@ -531,7 +531,7 @@ description
 ### 3.1 Chat(WebSocket)
 
 <details>
- <summary><code>WS</code> <code><b>/chat/{token}/{id}</b></code> <code>endpointChat</code></summary>
+ <summary><code>WS</code> <code><b>/chat/{id}?token={token}</b></code> <code>endpointChat</code></summary>
 
 #### Request
 ##### Parameter
