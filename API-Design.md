@@ -82,7 +82,7 @@ Chat Type별 세부 Spec은 다음 페이지 참조
 ### 1.1 Login
 
 <details>
- <summary><code>POST</code> <code><b>/auth/login</b></code> <code>Login</code></summary>
+ <summary><code>POST</code> <code><b>/auth/token_json</b></code> <code>Login</code></summary>
 
 #### Request
 ##### Header
@@ -142,7 +142,7 @@ description
 
 </details>
 
-### 1.2 Logout
+### 1.2 ~~Logout~~ 스펙변경으로 미사용
 
 <details>
  <summary><code>POST</code> <code><b>/auth/logout</b></code> <code>Logout</code></summary>
@@ -152,7 +152,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -209,7 +209,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -283,7 +283,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -347,7 +347,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -406,7 +406,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -482,7 +482,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -538,7 +538,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 > | id      |  required | string   | 멘토 id  |
 
 ##### Body
@@ -593,7 +593,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -644,7 +644,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Parameter
 
@@ -695,7 +695,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Body
 
@@ -760,7 +760,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | token      |  required | string   | Auth 토큰  |
+> | Authorization      |  required | string   | Auth 토큰  |
 
 ##### Body
 
