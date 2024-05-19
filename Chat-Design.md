@@ -10,7 +10,7 @@
 
 ```json
 {
-   "type": "Chat Type Code <int>",
+   "chat_type": "Chat Type Code <int>",
    "chat_data": "string",
 }
 ```
