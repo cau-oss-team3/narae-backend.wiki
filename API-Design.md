@@ -949,7 +949,7 @@ description
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | type       |  required | int | 0 = action, 1 = QnA 2 = 학습 방향  |
+> | type       |  required | int | 0 = action, 1 = QnA, 2 = 학습 방향  |
 > | content       |  required | string | user가 입력한 feedback  |
 > | context       |  optional | string | feedback에 대한 메모  |
 
