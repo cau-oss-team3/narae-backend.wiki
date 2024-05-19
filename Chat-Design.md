@@ -146,3 +146,58 @@ Client
 #### 6. Action - 결과(완수/실패/재설정)
 
 - HTTP [Action 결과 제출 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#44-action-result)
+
+#### 7. Acion Feedback 요청
+
+Server
+
+```json
+{
+   "seq": 123,
+   "type": 6,
+   "chat_data": "Acion 기능에 대해 여러분의 피드백을 요청합니다.",
+   "timestamp": "1714552630038"
+}
+```
+
+Client
+
+- HTTP [Feedback 제출 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#51-feedback-create) 호출
+> 제출
+
+
+#### 8. QnA Feedback 요청
+
+Server
+
+```json
+{
+   "seq": 123,
+   "type": 7,
+   "chat_data": QnA 기능에 대해 여러분의 피드백을 요청합니다.",
+   "timestamp": "1714552630038"
+}
+```
+
+Client
+
+- HTTP [Feedback 제출 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#51-feedback-create) 호출
+> 제출
+
+#### 9. 학습 방향 Feedback 요청
+
+Server
+
+```json
+{
+   "seq": 123,
+   "type": 8,
+   "chat_data": 학습 방향 기능에 대해 여러분의 피드백을 요청합니다.",
+   "timestamp": "1714552630038"
+}
+```
+
+Client
+
+- HTTP [Feedback 제출 API](https://github.com/cau-oss-team3/narae/wiki/API-Design#51-feedback-create) 호출
+> 제출
