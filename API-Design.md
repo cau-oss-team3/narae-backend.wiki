@@ -581,6 +581,111 @@ description
 
 </details>
 
+### 3.2 ChatHistory
+
+<details>
+ <summary><code>POST</code> <code><b>chat/chathistory/{mentor_id}?token={token}</b></code> <code>createChatHistory</code></summary>
+
+#### Request
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+> | id      |  required | string   | 멘토 id  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> |chatting      |  required | Chatting | 채팅 저장할 채팅 내역|
+
+##### Chatting type
+seq : int <br>
+chat_type : int <br>
+chat_data : str <br>
+timestamp : int <br>
+visibility bool = True <br>
+
+#### Responses
+
+###### `Success`
+response
+```json
+{ 
+   "isSuccess": true, 
+}
+```
+description
+> 저장 성공
+
+###### `413`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> token length가 너무 적음
+
+</details>
+
+### 3.2 ChatHistory
+
+<details>
+ <summary><code>GET</code> <code><b>chat/chathistory/{mentor_id}?token={token}</b></code> <code>getChatHistory</code></summary>
+
+#### Request
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+> | id      |  required | string   | 멘토 id  |
+
+##### Body
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+
+ChatHistory db <br>
+user_id : int <br>
+mentor_id : int <br>
+seq : int <br>
+type : int <br>
+chat_data : string <br>
+visibility : bool <br>
+timestamp : int  <br>
+
+#### Responses
+
+###### `Success`
+response
+```json
+{ 
+   "isSuccess": true, 
+   "chathistory" : "ChatHistory Object <array>"
+
+}
+```
+description
+> 불러오기 성공
+
+###### `413`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> token length가 너무 적음
+
+</details>
+
 
 ## Action
 ### 4.1 Action Recommend
@@ -819,7 +924,54 @@ description
 //TODO 추가로 필요한 부분이 있으면 각자 추가바람
 
 
+## Feedback
+### 5.1 Feedback create
+<details>
+ <summary><code>POST</code> <code><b>/feedback/{mentor_id}</b></code> <code>createFeedback</code></summary>
 
+#### Request
+##### Header
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | Authorization      |  required | string   | Auth 토큰  |
+> | mentor_id      |  required | int | 멘토 id  |
+
+##### Parameter
+
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | feedback)recieved      |  required | Feedback_Recieved   | feedback 내용  |
+
+##### Feedback_recieved
+type : int // 0 = action, 1 = QnA 2 = 학습 방향 <br>
+content : str // user가 입력한 feedback <br>
+context : str // feedback에 대한 메모 <br>
+
+#### Responses
+
+###### `200`
+response
+```json
+{ 
+   "isSuccess": true, 
+}
+```
+description
+> Feedback 저장 성공
+
+###### `413`
+response
+```json
+{ 
+   "isSuccess": false, 
+   "err": "string" 
+}
+```
+description
+> 토큰 legth가 너무 적음
+
+</details>
 
 
 ## Debug
