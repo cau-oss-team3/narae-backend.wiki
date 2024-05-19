@@ -156,6 +156,7 @@ Server
    "seq": 123,
    "type": 6,
    "chat_data": "Acion 기능에 대해 여러분의 피드백을 요청합니다.",
+   "candidates": [],
    "timestamp": "1714552630038"
 }
 ```
@@ -175,6 +176,7 @@ Server
    "seq": 123,
    "type": 7,
    "chat_data": "QnA 기능에 대해 여러분의 피드백을 요청합니다.",
+   "candidates": [],
    "timestamp": "1714552630038"
 }
 ```
@@ -193,6 +195,7 @@ Server
    "seq": 123,
    "type": 8,
    "chat_data": "학습 방향 기능에 대해 여러분의 피드백을 요청합니다.",
+   "candidates": [],
    "timestamp": "1714552630038"
 }
 ```
