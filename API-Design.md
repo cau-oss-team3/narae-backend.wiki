@@ -961,10 +961,12 @@ response
 ```json
 { 
    "isSuccess": true, 
+   "chat_data": "Chat Data <object>" 
 }
 ```
 description
 > Feedback 저장 성공
+> `Feedback` 저장 성공 안내
 
 ###### `413`
 response
