@@ -57,6 +57,9 @@
 > |3|QnA    - 이전 대화 요약|
 > |4|Acion 수락요청|
 > |5|Acion 결과 제출 요청|
+> |6|Acion Feedback 요청|
+> |7|QnA Feedback 요청|
+> |8|학습 방향 Feedback 요청|
 
 
 ### Action Result Code
