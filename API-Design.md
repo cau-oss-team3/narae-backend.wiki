@@ -966,7 +966,7 @@ response
 ```
 description
 > Feedback 저장 성공
-> `Feedback` 저장 성공 안내
+> `Feedback` 제출에 성공했다는 안내 또는 기타 필요한 내용을 Chat Data 형태로 반환
 
 ###### `413`
 response
