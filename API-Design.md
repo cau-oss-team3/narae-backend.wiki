@@ -717,7 +717,7 @@ response
 ```json
 { 
    "isSuccess": true, 
-   "chat_data": "Chat Data <object>"
+   "action_list": [ "string" ]
 }
 ```
 description
